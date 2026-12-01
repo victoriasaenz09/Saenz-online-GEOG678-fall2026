@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>College Station Weekly Temperature Forecast</title>
+    <script src="https://d3js.org/d3.v4.min.js"></script>
+    <style>
+      body { font-family: sans-serif; }
+      h2 { color: #500000; }
+      #chart div {
+        font: 12px sans-serif;
+        text-align: right;
+        padding: 3px;
+        margin: 1px;
+        color: white;
+      }
+      .high { background-color: #500000; }
+      .low  { background-color: #1a4d7a; margin-bottom: 8px !important; }
+    </style>
+  </head>
+  <body>
+    <h2>College Station Weekly Temperature Forecast</h2>
+    <p><span style="color:#500000">&#9632; Highest (°F)</span>
+       &nbsp; <span style="color:#1a4d7a">&#9632; Lowest (°F)</span></p>
+
+    <div id="chart"></div>
+
+    <script>
+      var data = [
+        { day: "Sat", type: "high", temp: 82 }, { day: "Sat", type: "low", temp: 67 },
+        { day: "Sun", type: "high", temp: 81 }, { day: "Sun", type: "low", temp: 59 },
+        { day: "Mon", type: "high", temp: 81 }, { day: "Mon", type: "low", temp: 50 },
+        { day: "Tue", type: "high", temp: 70 }, { day: "Tue", type: "low", temp: 47 },
+        { day: "Wed", type: "high", temp: 77 }, { day: "Wed", type: "low", temp: 51 },
+        { day: "Thu", type: "high", temp: 78 }, { day: "Thu", type: "low", temp: 60 },
+        { day: "Fri", type: "high", temp: 79 }, { day: "Fri", type: "low", temp: 66 },
+        { day: "Sat", type: "high", temp: 80 }, { day: "Sat", type: "low", temp: 66 }
+      ];
+
+      d3.select("#chart")
+        .selectAll("div")
+        .data(data)
+        .enter()
+        .append("div")
+        .attr("class", function(d) { return d.type; })
+        .style("width", function(d) { return d.temp * 6 + "px"; })
+        .text(function(d) { return d.day + ": " + d.temp + "°F"; });
+    </script>
+  </body>
+</html>
